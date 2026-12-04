@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kế Hoạch Ôn Tập Phỏng Vấn 7 Ngày | Senior Backend & AI System Design</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header / Masthead */
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge.accent {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: #99f6e4;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 6px;
+      max-width: 720px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+      border-color: #1e40af;
+    }
+
+    /* Profile Strip & Progress */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .progress-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    /* Navigation Tabs */
+    .day-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+
+    .day-tab {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-tab:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Day Cards */
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-card.hidden {
+      display: none;
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .day-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-number {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--primary-border);
+    }
+
+    .day-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .day-time {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+      header.hero, .day-card {
+        padding: 20px;
+      }
+    }
+
+    h3.subhead {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease;
+    }
+
+    .checklist li:hover {
+      background: var(--surface-alt);
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    .task-note {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .info-box.ai-box {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+
+    .info-box h4 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .info-box p, .info-box ul {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+    }
+
+    .info-box li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Reference Matrix Table */
+    .matrix-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-top: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .matrix-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .matrix-section > p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    footer.doc-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .actions, .day-nav, .progress-wrapper {
+        display: none !important;
+      }
+      .day-card {
+        display: block !important;
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 16px;
+      }
+      header.hero, .matrix-section {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge-group">
+            <span class="badge">Senior Python Backend (6 YOE)</span>
+            <span class="badge accent">AI Engineering & MCP</span>
+            <span class="badge">System Design Track</span>
+          </div>
+          <h1>Lộ Trình Ôn Tập Phỏng Vấn 7 Ngày</h1>
+          <p class="subtitle">
+            Kế hoạch chuẩn bị chuyên sâu dành cho vị trí <strong>Backend tích hợp AI &amp; System Design</strong>, khai thác thế mạnh thực chiến với Python (FastAPI/Django), PostgreSQL, AWS Cloud và hệ sinh thái AI Agent / MCP.
+          </p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="exportMarkdown()" title="Tải về file Markdown để đưa vào repo GitHub">
+            ⬇ Tải Markdown (.md)
+          </button>
+          <button class="btn btn-primary" onclick="window.print()" title="In hoặc lưu thành file PDF">
+            🖨 In / Lưu PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Vị trí mục tiêu</div>
+          <div class="meta-value">Senior Backend / AI-Integrated Engineer</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Trục kỹ năng cốt lõi</div>
+          <div class="meta-value">Python · FastAPI · PostgreSQL · AWS</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Lợi thế khác biệt (AI)</div>
+          <div class="meta-value">LLM Integration · RAG · MCP · AI Agents</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Thời lượng cam kết</div>
+          <div class="meta-value">2.5–3h (T2–T6) &amp; 4–5h (T7–CN)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-wrapper">
+      <div class="progress-header">
+        <span>Tiến độ hoàn thành kế hoạch ôn tập</span>
+        <span id="progress-label">0 / 28 đầu việc (0%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- DAY FILTER TABS -->
+    <nav class="day-nav" aria-label="Lọc theo ngày">
+      <button class="day-tab active" data-filter="all" onclick="filterDays('all', this)">Tất cả 7 ngày</button>
+      <button class="day-tab" data-filter="day-1" onclick="filterDays('day-1', this)">Ngày 1: Python &amp; Async</button>
+      <button class="day-tab" data-filter="day-2" onclick="filterDays('day-2', this)">Ngày 2: DB &amp; Vector</button>
+      <button class="day-tab" data-filter="day-3" onclick="filterDays('day-3', this)">Ngày 3: AI Backend &amp; MCP</button>
+      <button class="day-tab" data-filter="day-4" onclick="filterDays('day-4', this)">Ngày 4: AWS &amp; Distributed</button>
+      <button class="day-tab" data-filter="day-5" onclick="filterDays('day-5', this)">Ngày 5: System Design</button>
+      <button class="day-tab" data-filter="day-6" onclick="filterDays('day-6', this)">Ngày 6: Coding &amp; Latency</button>
+      <button class="day-tab" data-filter="day-7" onclick="filterDays('day-7', this)">Ngày 7: STAR &amp; Mock</button>
+    </nav>
+
+    <!-- DAY 1 -->
+    <section class="day-card" id="day-1">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <span class="day-number">NGÀY 01</span>
+          <h2 class="day-title">Python Internals, Concurrency &amp; FastAPI Production</h2>
+        </div>
+        <span class="day-time">⏱ 2.5 – 3 giờ</span>
+      </div>
+      <div class="section-grid">
+        <div>
+          <h3 class="subhead">Danh sách nội dung thực hành</h3>
+          <ul class="checklist">
+            <li>
+              <input type="checkbox" id="d1-t1" />
+              <label for="d1-t1" class="task-text">
+                <strong>Cơ chế quản lý luồng &amp; bộ nhớ Python:</strong> Phân tích GIL, Garbage Collection (reference counting + cyclic GC), phân biệt <code>threading</code>, <code>multiprocessing</code> và <code>asyncio</code>.
+                <span class="task-note">Trọng tâm: Giải thích tại sao gọi LLM API (I/O-bound) cần async, còn xử lý embedding cục bộ (CPU-bound) cần worker process riêng.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d1-t2" />
+              <label for="d1-t2" class="task-text">
+                <strong>Kiến trúc FastAPI cho hệ thống AI:</strong> Ôn Dependency Injection, Pydantic v2 validation, BackgroundTasks, StreamingResponse (SSE) để trả token LLM theo thời gian thực.
+                <span class="task-note">Thực hành: Viết mẫu endpoint SSE streaming xử lý ngắt kết nối client giữa chừng.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d1-t3" />
+              <label for="d1-t3" class="task-text">
+                <strong>Quản lý Worker &amp; Connection Pool:</strong> Cấu hình Gunicorn + Uvicorn workers, giới hạn concurrency và timeout khi gọi dịch vụ bên thứ ba.
+                <span class="task-note">Liên hệ thực tế kinh nghiệm tối ưu API đa sàn tại LitExtension &amp; Rikkeisoft.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d1-t4" />
+              <label for="d1-t4" class="task-text">
+                <strong>Hệ thống hóa kinh nghiệm đa ngôn ngữ (Python / Golang / .NET):</strong> Chuẩn bị câu trả lời so sánh ưu – nhược điểm khi chọn Python cho AI orchestration vs. Golang cho high-throughput gateway.
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="info-box">
+            <h4>Câu hỏi phỏng vấn điển hình</h4>
+            <ul>
+              <li>Điều gì xảy ra nếu bạn gọi một hàm thư viện đồng bộ (blocking) bên trong <code>async def</code> của FastAPI?</li>
+              <li>Làm sao tránh cạn kiệt connection pool khi hàng nghìn request đồng thời chờ phản hồi từ LLM?</li>
+            </ul>
+          </div>
+          <div class="info-box ai-box">
+            <h4>Mục tiêu đầu ra Ngày 1</h4>
+            <p>Nắm vững cách thiết kế tầng API Python chịu tải cao, không bị nghẽn event loop khi tích hợp các tác vụ AI có độ trễ lớn (2–15 giây/request).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section class="day-card" id="day-2">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <span class="day-number">NGÀY 02</span>
+          <h2 class="day-title">PostgreSQL Chuyên Sâu &amp; Vector Database (pgvector)</h2>
+        </div>
+        <span class="day-time">⏱ 2.5 – 3 giờ</span>
+      </div>
+      <div class="section-grid">
+        <div>
+          <h3 class="subhead">Danh sách nội dung thực hành</h3>
+          <ul class="checklist">
+            <li>
+              <input type="checkbox" id="d2-t1" />
+              <label for="d2-t1" class="task-text">
+                <strong>Tối ưu hóa truy vấn &amp; Indexing:</strong> Đọc kế hoạch thực thi <code>EXPLAIN (ANALYZE, BUFFERS)</code>, phân biệt B-Tree, GIN (cho JSONB/Full-text search), BRIN và Composite Index.
+                <span class="task-note">Ôn cách phát hiện và triệt tiêu N+1 queries trong Django ORM và SQLAlchemy.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d2-t2" />
+              <label for="d2-t2" class="task-text">
+                <strong>Concurrency Control &amp; Transaction:</strong> MVCC, Isolation Levels (Read Committed, Repeatable Read, Serializable), Row-level locking (<code>SELECT FOR UPDATE SKIP LOCKED</code>).
+                <span class="task-note">Ứng dụng <code>SKIP LOCKED</code> để xây dựng hàng đợi tác vụ nhẹ ngay trên PostgreSQL.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d2-t3" />
+              <label for="d2-t3" class="task-text">
+                <strong>Lưu trữ Vector &amp; Hybrid Search:</strong> Cơ chế hoạt động của <code>pgvector</code>, so sánh chỉ mục <strong>HNSW</strong> và <strong>IVFFlat</strong> (độ chính xác recall vs. RAM và tốc độ build).
+                <span class="task-note">Thiết kế truy vấn Hybrid Search kết hợp BM25/Full-text search + Cosine Similarity.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d2-t4" />
+              <label for="d2-t4" class="task-text">
+                <strong>Chiến lược phân vùng dữ liệu (Partitioning &amp; Sharding):</strong> Range/Hash partitioning cho bảng log hội thoại AI hoặc lịch sử đồng bộ dữ liệu lớn.
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="info-box">
+            <h4>Câu hỏi phỏng vấn điển hình</h4>
+            <ul>
+              <li>Khi nào nên dùng <code>pgvector</code> trên PostgreSQL sẵn có thay vì tách riêng Qdrant/Pinecone?</li>
+              <li>Giải thích sự đánh đổi giữa HNSW và IVFFlat khi dữ liệu tăng từ 500 nghìn lên 20 triệu vectors.</li>
+            </ul>
+          </div>
+          <div class="info-box ai-box">
+            <h4>Mục tiêu đầu ra Ngày 2</h4>
+            <p>Chứng minh được tư duy dữ liệu toàn diện: vừa tối ưu được CSDL quan hệ truyền thống (OLTP), vừa thiết kế được tầng lưu trữ ngữ nghĩa cho hệ thống RAG.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section class="day-card" id="day-3">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <span class="day-number">NGÀY 03</span>
+          <h2 class="day-title">Kiến Trúc Backend Tích Hợp AI, RAG &amp; MCP</h2>
+        </div>
+        <span class="day-time">⏱ 2.5 – 3 giờ</span>
+      </div>
+      <div class="section-grid">
+        <div>
+          <h3 class="subhead">Danh sách nội dung thực hành</h3>
+          <ul class="checklist">
+            <li>
+              <input type="checkbox" id="d3-t1" />
+              <label for="d3-t1" class="task-text">
+                <strong>Kiến trúc Production RAG Pipeline:</strong> Chuẩn hóa quy trình Ingestion (Chunking strategies: semantic vs. recursive, metadata enrichment) → Retrieval → Reranking (Cross-Encoder) → Generation.
+                <span class="task-note">Chuẩn bị phương án xử lý hallucination, trích dẫn nguồn (citation) và đánh giá chất lượng RAG.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d3-t2" />
+              <label for="d3-t2" class="task-text">
+                <strong>Model Context Protocol (MCP) &amp; Tool Calling:</strong> Hệ thống hóa kiến trúc MCP (Host, Client, Server, Resources, Tools, Prompts) từ kinh nghiệm thực tế với <code>hermes-agent</code> và tích hợp MCP.
+                <span class="task-note">Nhấn mạnh cơ chế phân quyền, sandboxing và kiểm soát an toàn khi AI Agent gọi công cụ hệ thống.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d3-t3" />
+              <label for="d3-t3" class="task-text">
+                <strong>AI Gateway, Caching &amp; Cost Control:</strong> Thiết kế Semantic Cache (Redis + Vector), Rate Limiting theo token/user, Fallback đa nhà cung cấp model (OpenAI/Anthropic/Local LLM) và Structured Outputs (JSON Schema).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d3-t4" />
+              <label for="d3-t4" class="task-text">
+                <strong>Observability cho hệ thống AI:</strong> Theo dõi độ trễ TTFT (Time To First Token), tổng token tiêu thụ, tracing từng bước của Agent loop.
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="info-box">
+            <h4>Điểm nhấn hồ sơ cá nhân</h4>
+            <ul>
+              <li>Trình bày dự án cá nhân tích hợp MCP Server để kết nối dữ liệu nghiệp vụ cho AI Agent tự động hóa quy trình.</li>
+              <li>Nêu rõ cách giảm chi phí API và độ trễ bằng caching + routing model theo độ phức tạp câu hỏi.</li>
+            </ul>
+          </div>
+          <div class="info-box ai-box">
+            <h4>Mục tiêu đầu ra Ngày 3</h4>
+            <p>Biến kinh nghiệm thực hành MCP và AI Agent thành câu chuyện kiến trúc sắc bén, cho thấy bạn không chỉ "gọi API" mà biết cách đưa AI vào vận hành ổn định.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section class="day-card" id="day-4">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <span class="day-number">NGÀY 04</span>
+          <h2 class="day-title">AWS Cloud, Data Pipeline (ETL) &amp; Hệ Thống Phân Tán</h2>
+        </div>
+        <span class="day-time">⏱ 2.5 – 3 giờ</span>
+      </div>
+      <div class="section-grid">
+        <div>
+          <h3 class="subhead">Danh sách nội dung thực hành</h3>
+          <ul class="checklist">
+            <li>
+              <input type="checkbox" id="d4-t1" />
+              <label for="d4-t1" class="task-text">
+                <strong>Hạ tầng Container &amp; Serverless trên AWS:</strong> Ôn kiến trúc triển khai microservices với <strong>AWS ECS (Fargate/EC2)</strong>, <strong>ECR</strong>, ALB, Auto Scaling và tác vụ hướng sự kiện với <strong>AWS Lambda</strong>.
+                <span class="task-note">Lưu ý cold start của Lambda và chiến lược chọn ECS vs. Lambda cho AI inference/orchestration.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d4-t2" />
+              <label for="d4-t2" class="task-text">
+                <strong>Data Pipeline với AWS Glue ETL:</strong> Hệ thống hóa kinh nghiệm xây dựng luồng Extract – Transform – Load dữ liệu lớn, xử lý schema evolution, bookmarking và tối ưu DPU.
+                <span class="task-note">Liên hệ trực tiếp sang bài toán làm sạch &amp; đồng bộ dữ liệu tri thức cho hệ thống AI.</span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d4-t3" />
+              <label for="d4-t3" class="task-text">
+                <strong>Message Queue &amp; Xử lý bất đồng bộ:</strong> Thiết kế luồng tác vụ dài hạn với SQS / RabbitMQ / Celery / Redis Streams, Dead Letter Queue (DLQ), Exponential Backoff và đảm bảo <strong>Idempotency</strong>.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d4-t4" />
+              <label for="d4-t4" class="task-text">
+                <strong>Resilience Patterns:</strong> Circuit Breaker, Bulkhead, Retry với Jitter và Graceful Degradation khi dịch vụ LLM hoặc đối tác bên ngoài gặp sự cố.
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="info-box">
+            <h4>Câu hỏi phỏng vấn điển hình</h4>
+            <ul>
+              <li>Làm thế nào đảm bảo một webhook hoặc message từ SQS bị gửi lặp 2 lần không tạo ra dữ liệu trùng lặp?</li>
+              <li>Thiết kế kiến trúc xử lý 100.000 tài liệu PDF tải lên đồng thời để trích xuất và tạo vector embedding.</li>
+            </ul>
+          </div>
+          <div class="info-box ai-box">
+            <h4>Mục tiêu đầu ra Ngày 4</h4>
+            <p>Kết nối mượt mà kinh nghiệm AWS (ECS, ECR, Lambda, Glue ETL) của bạn với các bài toán xử lý dữ liệu và hàng đợi phân tán quy mô lớn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5 -->
+    <section class="day-card" id="day-5">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <span class="day-number">NGÀY 05</span>
+          <h2 class="day-title">Thực Hành Chuyên Sâu System Design (End-to-End)</h2>
+        </div>
+        <span class="day-time">⏱ 4 – 5 giờ (Cuối tuần)</span>
+      </div>
+      <div class="section-grid">
+        <div>
+          <h3 class="subhead">Danh sách nội dung thực hành</h3>
+          <ul class="checklist">
+            <li>
+              <input type="checkbox" id="d5-t1" />
+              <label for="d5-t1" class="task-text">
+                <strong>Chuẩn hóa khung trả lời System Design 40 phút:</strong> (1) Làm rõ yêu cầu chức năng &amp; phi chức năng (5p) → (2) Ước lượng lưu lượng, lưu trữ, băng thông (5p) → (3) Thiết kế kiến trúc tổng thể &amp; API/DB schema (15p) → (4) Đào sâu bottleneck, scaling &amp; trade-offs (15p).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d5-t2" />
+              <label for="d5-t2" class="task-text">
+                <strong>Bài toán 1 (AI System Design):</strong> Thiết kế nền tảng <em>Enterprise AI Assistant / RAG + MCP Agent</em> hỗ trợ đa người dùng (multi-tenant), phân quyền dữ liệu theo vai trò (RBAC), streaming response và cập nhật tài liệu theo thời gian thực.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d5-t3" />
+              <label for="d5-t3" class="task-text">
+                <strong>Bài toán 2 (Data &amp; Integration System Design):</strong> Thiết kế hệ thống <em>Đồng bộ dữ liệu thương mại điện tử đa nền tảng</em> (lấy cảm hứng từ kinh nghiệm LitExtension) xử lý rate limit của từng sàn, checkpoint phục hồi lỗi và đối soát dữ liệu.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d5-t4" />
+              <label for="d5-t4" class="task-text">
+                <strong>Bài toán 3 (High-Throughput Core):</strong> Thiết kế hệ thống <em>Distributed Rate Limiter &amp; AI Token Quota Manager</em> sử dụng Redis + Lua Script cho kiến trúc đa node.
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="info-box">
+            <h4>Nguyên tắc ghi điểm Senior</h4>
+            <ul>
+              <li>Luôn chủ động nêu <strong>Trade-offs</strong> (ví dụ: Consistency vs. Availability, Latency vs. Cost) trước khi người phỏng vấn hỏi.</li>
+              <li>Không vẽ kiến trúc quá phức tạp ngay từ đầu; đi từ MVP sạch sẽ rồi mở rộng dần theo tải.</li>
+            </ul>
+          </div>
+          <div class="info-box ai-box">
+            <h4>Mục tiêu đầu ra Ngày 5</h4>
+            <p>Hoàn thành 3 bản phác thảo kiến trúc hoàn chỉnh trên giấy/Excalidraw, làm chủ nhịp độ trình bày và bảo vệ được mọi quyết định kỹ thuật.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 6 -->
+    <section class="day-card" id="day-6">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <span class="day-number">NGÀY 06</span>
+          <h2 class="day-title">Giải Thuật Trọng Tâm &amp; Tối Ưu Hiệu Năng Code</h2>
+        </div>
+        <span class="day-time">⏱ 4 – 5 giờ (Cuối tuần)</span>
+      </div>
+      <div class="section-grid">
+        <div>
+          <h3 class="subhead">Danh sách nội dung thực hành</h3>
+          <ul class="checklist">
+            <li>
+              <input type="checkbox" id="d6-t1" />
+              <label for="d6-t1" class="task-text">
+                <strong>Nhóm Hash Map, Sliding Window &amp; Two Pointers (3 bài Medium):</strong> Tập trung vào các bài liên quan đến xử lý chuỗi, đếm tần suất, cửa sổ trượt giới hạn tốc độ (rate limit window) và gom nhóm dữ liệu.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d6-t2" />
+              <label for="d6-t2" class="task-text">
+                <strong>Nhóm Tree, Graph BFS/DFS &amp; Topological Sort (3 bài Medium):</strong> Thực hành duyệt cây phân cấp, phát hiện chu trình phụ thuộc (dependency resolution cho workflow/Agent DAG).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d6-t3" />
+              <label for="d6-t3" class="task-text">
+                <strong>Thiết kế cấu trúc dữ liệu thực chiến (2 bài):</strong> Tự cài đặt <em>LRU Cache</em> (<code>OrderedDict</code> hoặc Doubly Linked List + HashMap) và <em>Token Bucket / Sliding Window Log Rate Limiter</em> bằng Python chuẩn.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d6-t4" />
+              <label for="d6-t4" class="task-text">
+                <strong>Rèn kỷ luật Live Coding:</strong> Bấm giờ 25 phút/bài, nói thành tiếng hướng tiếp cận trước khi gõ phím, kiểm tra edge cases (input rỗng, trùng lặp, tràn bộ nhớ) và phân tích chuẩn Big-O.
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="info-box">
+            <h4>Lợi thế nền tảng sẵn có</h4>
+            <p>Kinh nghiệm đạt giải Ba <strong>Code King</strong> tại Rikkeisoft và trải qua vòng kiểm tra thuật toán tại Samsung SDS / LG CNS là nền tảng tốt — chỉ cần khôi phục phản xạ tốc độ và độ sạch của code Python.</p>
+          </div>
+          <div class="info-box ai-box">
+            <h4>Mục tiêu đầu ra Ngày 6</h4>
+            <p>Giải trọn vẹn 8 bài trọng tâm, viết code Python idiomatic (sử dụng tốt <code>collections</code>, <code>heapq</code>, type hints) và không mắc lỗi edge-case sơ đẳng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 7 -->
+    <section class="day-card" id="day-7">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <span class="day-number">NGÀY 07</span>
+          <h2 class="day-title">Behavioral (STAR), Tiếng Anh &amp; Tổng Duyệt Phỏng Vấn</h2>
+        </div>
+        <span class="day-time">⏱ 2.5 – 3 giờ</span>
+      </div>
+      <div class="section-grid">
+        <div>
+          <h3 class="subhead">Danh sách nội dung thực hành</h3>
+          <ul class="checklist">
+            <li>
+              <input type="checkbox" id="d7-t1" />
+              <label for="d7-t1" class="task-text">
+                <strong>Chuẩn hóa bài giới thiệu bản thân (Elevator Pitch 2 phút):</strong> Tóm gọn hành trình 6 năm: Chuyên sâu Python Backend &amp; AWS → Xử lý dữ liệu quy mô lớn &amp; tích hợp hệ thống → Tiên phong ứng dụng AI Agent / MCP vào sản phẩm.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d7-t2" />
+              <label for="d7-t2" class="task-text">
+                <strong>Xây dựng 4 câu chuyện theo mô hình STAR:</strong>
+                <span class="task-note">
+                  (1) Tối ưu hiệu năng/kiến trúc khó nhất; (2) Xử lý sự cố production khẩn cấp; (3) Thành tích giải Nhất Hackathon RKS–AWS–Solana (làm việc áp lực cao &amp; sáng tạo); (4) Phối hợp với khách hàng quốc tế / đồng đội đa chức năng.
+                </span>
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d7-t3" />
+              <label for="d7-t3" class="task-text">
+                <strong>Luyện phản xạ Q&amp;A kỹ thuật bằng Tiếng Anh:</strong> Luyện giải thích kiến trúc RAG, MCP, AWS ECS/Glue và trade-offs database bằng tiếng Anh tự nhiên, rõ ý.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="d7-t4" />
+              <label for="d7-t4" class="task-text">
+                <strong>Chuẩn bị 3 câu hỏi chiến lược hỏi ngược Hiring Manager:</strong> Hỏi về bài toán AI/Backend lớn nhất của team trong 6 tháng tới, cách đo lường hiệu quả AI trong production và văn hóa review kiến trúc.
+              </label>
+            </li>
+          </ul>
+        </div>
+        <div class="side-panel">
+          <div class="info-box">
+            <h4>Checklist trước giờ G</h4>
+            <ul>
+              <li>Kiểm tra micro, camera, đường truyền và môi trường vẽ sơ đồ (Excalidraw / Miro).</li>
+              <li>Mở sẵn ghi chú tóm tắt số liệu các dự án chính để tra cứu nhanh khi cần.</li>
+            </ul>
+          </div>
+          <div class="info-box ai-box">
+            <h4>Mục tiêu đầu ra Ngày 7</h4>
+            <p>Tâm thế tự tin, mạch lạc, thể hiện rõ tầm vóc của một Senior Engineer vừa vững nền tảng hệ thống phân tán vừa nhạy bén với công nghệ AI mới.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCE MATRIX -->
+    <section class="matrix-section">
+      <h2>Bản Đồ Định Vị Năng Lực Khi Trả Lời Phỏng Vấn</h2>
+      <p>Gợi ý cách ánh xạ trực tiếp kinh nghiệm thực tế trong hồ sơ của bạn sang yêu cầu của vị trí Backend tích hợp AI:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Trọng tâm tuyển dụng</th>
+              <th>Kinh nghiệm thực tế của bạn</th>
+              <th>Thông điệp cốt lõi cần nhấn mạnh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>High-Concurrency Python Backend</strong></td>
+              <td>6 năm phát triển Python (Django, FastAPI, Flask, Odoo) tại LitExtension &amp; Rikkeisoft</td>
+              <td>Làm chủ vòng đời request, tối ưu I/O bất đồng bộ và thiết kế API sạch, dễ mở rộng cho hệ thống nhiều người dùng.</td>
+            </tr>
+            <tr>
+              <td><strong>Data Engineering &amp; Cloud Scale</strong></td>
+              <td>AWS ECS, ECR, Lambda, AWS Glue ETL, PostgreSQL, MSSQL, tự vận hành VPS</td>
+              <td>Không chỉ viết code ứng dụng mà còn thiết kế được hạ tầng triển khai, pipeline ETL làm sạch dữ liệu và tối ưu truy vấn lớn.</td>
+            </tr>
+            <tr>
+              <td><strong>AI Integration &amp; Agentic Workflows</strong></td>
+              <td>Model Context Protocol (MCP), <code>hermes-agent</code>, <code>gstack</code>, tích hợp MCP với ReactJS</td>
+              <td>Có kinh nghiệm thực tế xây dựng cầu nối dữ liệu cho LLM (MCP Server), kiểm soát luồng thực thi Agent và tối ưu quy trình phát triển bằng AI.</td>
+            </tr>
+            <tr>
+              <td><strong>Problem Solving &amp; Ownership</strong></td>
+              <td>Giải Nhất Hackathon RKS–AWS–Solana, giải Ba Code King, kinh nghiệm phỏng vấn tập đoàn lớn</td>
+              <td>Tư duy sản phẩm nhanh nhạy, khả năng làm chủ kiến trúc end-to-end từ backend đến giao diện ReactJS/TypeScript khi cần.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      Tài liệu được thiết kế tối ưu cho GitHub Pages &amp; lưu trữ cá nhân · Tiến độ checklist được lưu tự động trên trình duyệt của bạn.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "interview_prep_7days_v1";
+
+    function loadProgress() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      checkboxes.forEach((cb) => {
+        if (saved[cb.id]) {
+          cb.checked = true;
+          cb.nextElementSibling.classList.add("done");
+        }
+        cb.addEventListener("change", () => {
+          saved[cb.id] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          if (cb.checked) {
+            cb.nextElementSibling.classList.add("done");
+          } else {
+            cb.nextElementSibling.classList.remove("done");
+          }
+          updateProgressBar();
+        });
+      });
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter((cb) => cb.checked).length;
+      const pct = total === 0 ? 0 : Math.round((checked / total) * 100);
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("progress-label").textContent = `${checked} / ${total} đầu việc (${pct}%)`;
+    }
+
+    function filterDays(target, btn) {
+      document.querySelectorAll(".day-tab").forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".day-card").forEach((card) => {
+        if (target === "all" || card.id === target) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    function exportMarkdown() {
+      const lines = [
+        "# Lộ Trình Ôn Tập Phỏng Vấn 7 Ngày — Senior Backend tích hợp AI & System Design",
+        "",
+        "- **Vị trí mục tiêu:** Senior Python Backend / AI-Integrated Engineer",
+        "- **Trục kỹ năng:** Python (FastAPI/Django), PostgreSQL/pgvector, AWS (ECS, Lambda, Glue ETL), RAG, MCP & System Design",
+        ""
+      ];
+
+      document.querySelectorAll(".day-card").forEach((card) => {
+        const dayNum = card.querySelector(".day-number").textContent.trim();
+        const title = card.querySelector(".day-title").textContent.trim();
+        const time = card.querySelector(".day-time").textContent.trim();
+        lines.push(`## ${dayNum}: ${title} (${time})`);
+        lines.push("");
+        card.querySelectorAll(".checklist li").forEach((li) => {
+          const cb = li.querySelector('input[type="checkbox"]');
+          const mark = cb.checked ? "x" : " ";
+          const labelClone = li.querySelector(".task-text").cloneNode(true);
+          const noteEl = labelClone.querySelector(".task-note");
+          const noteText = noteEl ? noteEl.textContent.trim() : "";
+          if (noteEl) noteEl.remove();
+          const mainText = labelClone.textContent.replace(/\s+/g, " ").trim();
+          lines.push(`- [${mark}] ${mainText}`);
+          if (noteText) {
+            lines.push(`  - *Ghi chú:* ${noteText}`);
+          }
+        });
+        lines.push("");
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ke-hoach-on-tap-phong-van-7-ngay.md";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener("DOMContentLoaded", loadProgress);
+  </script>
+</body>
+</html>
